@@ -41,7 +41,9 @@ try {
 
     Write-Output "pages in the PDF: $pages"
     Write-Output "the text ends on page $bodyEnd (limit: $PageLimit pages, not counting references)"
-    Write-Output "references: $refs"
+    $ownPage = (Get-Content -LiteralPath "$Name.tex" -Raw) -match '(?m)^\\clearpage\s*\r?\n(\\IEEEtriggeratref[^\r\n]*\r?\n)?\\bibliographystyle'
+    if ($ownPage) { Write-Output "references: $refs, they start on a new page (page $($bodyEnd + 1) of $pages)" }
+    else { Write-Output "references: $refs, they start right after the text on page $bodyEnd" }
     $warnings = @()
     $warnings += [regex]::Matches($log, 'LaTeX Warning: (Reference|Citation)[^\r\n]*') | ForEach-Object { $_.Value }
     $warnings += [regex]::Matches($log, 'Overfull \\hbox \(([\d.]+)pt too wide\)[^\r\n]*') |
