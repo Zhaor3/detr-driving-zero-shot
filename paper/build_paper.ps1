@@ -3,7 +3,8 @@
 #   .\paper\build_paper.ps1
 #
 # Needs pdflatex and bibtex (MiKTeX or TeX Live). On Overleaf, upload this folder and compile main.tex instead.
-# Writes main.pdf and a copy named ROB535_DETR_report.pdf.
+# Writes main.pdf, a copy named ROB535_DETR_report.pdf, and ROB535_DETR_report_source.zip
+# (main.tex, references.bib and the files in generated\ and figures\ that main.tex uses).
 param([string]$Name = "main", [int]$PageLimit = 4)
 
 $dir = $PSScriptRoot
@@ -50,5 +51,23 @@ try {
     if ($bodyEnd -eq 0 -or $bodyEnd -gt $PageLimit) { Write-Output "PAGE LIMIT: the text is longer than $PageLimit pages." }
     else { Write-Output "page limit: ok" }
     Copy-Item -LiteralPath "$Name.pdf" -Destination "ROB535_DETR_report.pdf" -Force
+
+    # The LaTeX source as one zip, to hand in with the PDF or to upload to Overleaf.
+    # It holds only the files that main.tex needs.
+    Add-Type -AssemblyName System.IO.Compression
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $zip = Join-Path $dir "ROB535_DETR_report_source.zip"
+    if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip }
+    $files = @(Get-Item -LiteralPath "$Name.tex", "references.bib") +
+        @(Get-ChildItem -Path "generated\*.tex") + @(Get-ChildItem -Path "figures\*.pdf")
+    $archive = [IO.Compression.ZipFile]::Open($zip, [IO.Compression.ZipArchiveMode]::Create)
+    try {
+        foreach ($file in $files) {
+            $entry = $file.FullName.Substring($dir.Length + 1).Replace('\', '/')
+            [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $file.FullName, $entry) | Out-Null
+        }
+    }
+    finally { $archive.Dispose() }
+    Write-Output "source zip: ROB535_DETR_report_source.zip ($($files.Count) files)"
 }
 finally { Pop-Location }

@@ -3,8 +3,9 @@
 Usage:
     python make_final_summary.py <final_project_dir> <final_upload_dir>
 
-The final upload folder has three parts:
+The final upload folder has four parts:
     poster/             the team poster
+    paper/              the final report (PDF, LaTeX source, source zip)
     ruoxiang_bdd100k/   Ruoxiang's part (a copy of the folder "Final project - Ruoxiang")
     char_kitti/         Char's KITTI files
 
@@ -19,6 +20,7 @@ from pathlib import Path
 
 MINE = "ruoxiang_bdd100k"
 CHAR = "char_kitti"
+REPO = "https://github.com/Zhaor3/detr-driving-zero-shot"
 
 
 def read(path):
@@ -73,9 +75,9 @@ def main():
     # ------------------------------------------------------------------ top
     add("""# ROB 535 final project: final summary
 
-**Zero-shot evaluation of DETR on KITTI and BDD100K.** Team: Chichung (Kim) Yiu, Zhaorui (Char) Zhang, Ruoxiang Zhao. Written on December 4, 2026.
+**Zero-shot evaluation of DETR on KITTI and BDD100K.** Team: Chichung (Kim) Yiu, Zhaorui (Char) Zhang, Ruoxiang Zhao. Written on December 4, 2026. Updated on December 8, 2026, when the report was added (sections 1, 10 and 11).
 
-This file puts everything in one place: what is in this folder, the main result, all result tables, how the results were checked (the reviews), the poster, and what is still open.
+This file puts everything in one place: what is in this folder, the main result, all result tables, how the results were checked (the reviews), the poster, the report, and what is still open.
 
 The tables are copied by a script from Ruoxiang's two write-ups (`TEAM_SUMMARY.md` and `BDD100K_results.md`). Those were written from the result files, so no number in the tables was typed by hand.
 
@@ -99,11 +101,13 @@ Sections:
 |---|---|---|
 | `FINAL_SUMMARY.md` | This file | Ruoxiang |
 | [poster/](poster) | The team poster: [ROB535_DETR_poster.pdf](poster/ROB535_DETR_poster.pdf) for Canvas and printing, [ROB535_DETR_poster.pptx](poster/ROB535_DETR_poster.pptx) (the same poster, can be edited in PowerPoint), a preview picture, and the two scripts and the pictures it is built from | Ruoxiang |
+| [paper/](paper) | The final report: [ROB535_DETR_report.pdf](paper/ROB535_DETR_report.pdf) (4 pages of text plus references, IEEE conference template), its LaTeX source ([main.tex](paper/main.tex), `references.bib`, `figures/`, `generated/`), the same source as one zip for Canvas ([ROB535_DETR_report_source.zip](paper/ROB535_DETR_report_source.zip)), and the two scripts it is built with | Ruoxiang |
 | [ruoxiang_bdd100k/](ruoxiang_bdd100k) | Ruoxiang's part: the BDD100K runs and write-up, the check of the whole team's results, single figures, all scripts and result files. [START_HERE.txt](ruoxiang_bdd100k/START_HERE.txt) explains that folder | Ruoxiang |
 | [char_kitti/](char_kitti) | Char's KITTI part, the new version: result files, summary PDF, figure, example picture | Char |
 
 - **Which version of Char's files.** They are the files in `Char-20261204T220444Z-1-001.zip`, downloaded from the team Drive on December 4, 2026 at 5:04 pm. The files inside are dated December 3. They are byte-for-byte the files that the checks in section 6 were run on, and nothing in them was changed. If Char uploads something newer, this folder needs to be replaced and the check run again.
-- **Kim's code is not in this folder.** It is `Final-project-Kim.zip` on the team Drive. The copy that was run is identical to it.
+- **The report.** Every number in it is read from the result files by `paper/make_paper_assets.py`, like on the poster. It uses the standard IEEE conference template (`IEEEtran`), because a template of the course itself was not found. It was built with pdfLaTeX (MiKTeX), and the source zip was compiled on its own as a test. It was not tried on Overleaf.
+- **Kim's code is not in this folder.** It is `Final-project-Kim.zip` on the team Drive. The copy that was run is identical to it. It is also in the GitHub repository that the report links to (section 10).
 - **Also not in this folder:** the images (KITTI 3 GB, BDD100K 554 MB), the model weight files, the Python environments and the full prediction files (530 MB). They are on Ruoxiang's computer, and the README in Ruoxiang's folder says how to get them again.
 - **Paths in this file.** A path written like `tools/...`, `scripts/...` or `results/...` is inside `ruoxiang_bdd100k/`.
 
@@ -212,7 +216,7 @@ All files in [{CHAR}/]({CHAR}) were looked at. Nothing wrong was found in them.
 
 ### 6.6 What was not reviewed
 
-- Kim and Char have not read the poster and this summary yet. Please check your names and your parts.
+- Kim and Char have not read the poster, the report and this summary yet. Please check your names and your parts.
 - The two COCO numbers used for comparison (42.0 and 46.7 AP) are the published ones. We did not measure them.
 - The poster was not printed, and its size was not checked against the size guideline on Canvas (section 10).
 - Char's own predictions could not be scored again, because they were not uploaded (issue 2).
@@ -252,15 +256,17 @@ What the poster says, and what it leaves out on purpose:
     add(f"""
 ## 10. Still open
 
-- **The poster is not submitted yet.** Canvas lists the poster as due Friday, December 4, 11:59 pm (the syllabus text says December 7, 9 am). One team member submits the PDF.
-- **Poster size.** 48 × 36 inches is the size of the course template `RSS_poster_v3.pptx`. Check it against the size guideline on Canvas before printing.
-- **Poster session:** Monday, December 7, 3 to 6 pm. The poster has to be printed and brought.
-- **Kim and Char:** read the poster and this file, and check your names and your parts.
-- **Question for Kim:** should KITTI cyclists be ignored like BDD100K riders (issue 4)? It is a one-line change and a KITTI rerun. It does not change which model is better.
+This list was updated on December 8, 2026.
+
+- **The report is written but not submitted.** It is [paper/ROB535_DETR_report.pdf](paper/ROB535_DETR_report.pdf). It is due Friday, December 11, on Canvas. One team member submits the PDF together with the LaTeX source, [paper/ROB535_DETR_report_source.zip](paper/ROB535_DETR_report_source.zip). The course only grades reports that come with their `.tex` source.
+- **Kim and Char:** read the report, the poster and this file, and check your names and your parts. The author block of the report has the three names, the university and the course, and no e-mail addresses.
+- **GitHub repository.** The report has to link to a repository from which the results can be made again. The link is {REPO}. It is public and on Ruoxiang's account. It holds Kim's code, Char's KITTI result files, Ruoxiang's scripts and the small result files, and no images, weights or large prediction files. Kim and Char: say so if something of yours should not be public.
+- **Template.** The report uses the standard IEEE conference template. If Canvas has a template of the course itself, the text has to be moved into it.
+- **Question for Kim:** should KITTI cyclists be ignored like BDD100K riders (issue 4)? It is a one-line change and a KITTI rerun. It does not change which model is better. The report describes the cyclist test and keeps the team numbers.
 - **BDD100K labels:** if someone has `det_val.json`, the BDD100K run should be repeated with it (issue 5, about 30 minutes).
-- **Report:** 4 pages in IEEE style, due December 11. Sections 3 to 9 of this file have the numbers and the text for it.
 - **Not run:** DETR-DC5 and DETR-R101, and no training on driving data.
-- **Upload:** when this file was written, nothing in this folder had been uploaded to the team Drive or to Canvas.
+- **Poster (these points are from December 4 and were not updated):** the poster was not submitted then. Canvas listed it as due Friday, December 4, 11:59 pm, and the poster session was Monday, December 7. The size, 48 × 36 inches, is the size of the course template `RSS_poster_v3.pptx` and was not checked against the size guideline on Canvas.
+- **Upload:** when this file was written, nothing in this folder had been uploaded to the team Drive or to Canvas. The only thing online is the GitHub repository.
 
 ## 11. Where to find things
 
@@ -268,6 +274,9 @@ What the poster says, and what it leaves out on purpose:
 |---|---|
 | The poster | [poster/ROB535_DETR_poster.pdf](poster/ROB535_DETR_poster.pdf), [poster/ROB535_DETR_poster.pptx](poster/ROB535_DETR_poster.pptx) |
 | The scripts that build the poster | [poster/make_poster_content.py](poster/make_poster_content.py), [poster/build_poster.ps1](poster/build_poster.ps1) |
+| The report | [paper/ROB535_DETR_report.pdf](paper/ROB535_DETR_report.pdf), source [paper/main.tex](paper/main.tex), source zip [paper/ROB535_DETR_report_source.zip](paper/ROB535_DETR_report_source.zip) |
+| The scripts that build the report | [paper/make_paper_assets.py](paper/make_paper_assets.py), [paper/build_paper.ps1](paper/build_paper.ps1) |
+| The public repository (code and small result files) | {REPO} |
 | The team check, full text | [{MINE}/TEAM_SUMMARY.md]({MINE}/TEAM_SUMMARY.md) (also `.docx` and `.pdf`) |
 | The BDD100K write-up, full text | [{MINE}/BDD100K_results.md]({MINE}/BDD100K_results.md) (also `.docx` and `.pdf`) |
 | How every run, check and figure was made | [{MINE}/README.md]({MINE}/README.md) |

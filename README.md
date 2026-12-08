@@ -257,8 +257,12 @@ $mypy = "$root\.venv\Scripts\python.exe"
   `paper` folder, so the PDF can be built from this repository as it is.
 - `build_paper.ps1` prints the page on which the text ends. The limit is four pages, not
   counting the references.
-- Without a LaTeX installation: upload the `paper` folder to Overleaf and compile `main.tex`
-  there (pdfLaTeX). The page count was only checked with MiKTeX on this computer.
+- It also writes `paper\ROB535_DETR_report_source.zip` with only the files `main.tex` needs.
+  This zip is the LaTeX source to hand in on Canvas together with the PDF. It is not stored
+  in the repository, because the same files are in `paper/`.
+- Without a LaTeX installation: upload that zip (or the `paper` folder) to Overleaf and
+  compile `main.tex` there (pdfLaTeX). The page count was only checked with MiKTeX on this
+  computer.
 - The two COCO scores in the report (42.0 and 46.7 AP) are the published ones. We did not
   measure them.
 
@@ -268,6 +272,7 @@ The folder `final upload` (next to this project folder) is what goes on the team
 
 - `FINAL_SUMMARY.md`: all results, the reviews and the poster in one file.
 - `poster\`: a copy of the poster folder.
+- `paper\`: a copy of the paper folder (without the LaTeX build files) and the source zip.
 - `ruoxiang_bdd100k\`: this project folder without the images, the environments, the weights,
   Kim's code and the big prediction files.
 - `char_kitti\`: Char's KITTI files, not changed.
