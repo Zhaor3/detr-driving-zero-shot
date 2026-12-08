@@ -152,7 +152,7 @@ Sections:
 
     # ------------------------------------------------------------------ extra BDD100K analysis
     add(["", "## 5. More BDD100K results (Ruoxiang's own scripts, DETR only)", ""])
-    part_b = deeper(relink(cut(bdd, "# Part B. Extra analysis with my own scripts (DETR only)")), 1)
+    part_b = deeper(relink(cut(bdd, "# Part B. Extra analysis with separate scripts (DETR only)")), 1)
     part_b = swap(part_b, [
         ("It is scored a little differently from Part A:", "It is scored a little differently from section 4:"),
         ("(in Part A they are an ignored region)", "(in section 4 they are an ignored region)"),

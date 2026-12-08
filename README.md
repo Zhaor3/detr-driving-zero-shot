@@ -160,14 +160,13 @@ This pattern agrees with the design of the two models: DETR predicts from a sing
 
 ```mermaid
 flowchart LR
-    K["KITTI validation<br/>3,769 images"] --> R
-    B["BDD100K validation<br/>10,000 images"] --> R
-    R["Resize<br/>shorter side 800 px"] --> D["DETR ResNet-50<br/>COCO weights"]
-    R --> F["Faster R-CNN ResNet-50-FPN v2<br/>COCO weights"]
-    D --> P["Up to 100 boxes per image<br/>no score threshold"]
-    F --> P
-    P --> C["Keep person, car, truck"]
-    C --> S["COCO metrics with pycocotools<br/>AP, AP50, AP75, AP by size"]
+    K["KITTI validation<br/>3,769 images"] --> D
+    K --> F
+    B["BDD100K validation<br/>10,000 images"] --> D
+    B --> F
+    D["DETR ResNet-50<br/>COCO weights"] --> P
+    F["Faster R-CNN ResNet-50-FPN v2<br/>COCO weights"] --> P
+    P["Up to 100 boxes per image<br/>keep person, car, truck"] --> S["COCO metrics<br/>AP, AP50, AP75, AP by size"]
 ```
 
 | | Setting |

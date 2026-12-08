@@ -5,7 +5,7 @@ Ruoxiang's part of the ROB 535 final project. Run on 2026-12-03.
 There are two sets of numbers in this file.
 
 - **Part A (use these for the poster and report):** the rerun with the team code (Kim's `run.py`). It runs DETR and Faster R-CNN on the same images, and it scores BDD100K the same way the KITTI part is scored.
-- **Part B (extra analysis):** my earlier run with my own scripts, DETR only. The night/day, weather, NMS and error-type numbers come from here.
+- **Part B (extra analysis):** an earlier run with separate scripts (`scripts/`), DETR only. The night/day, weather, NMS and error-type numbers come from here.
 
 The two runs agree with each other. DETR's AP for car (28.9) and for truck (19.4) is the same in both, and the 8-class AP is 15.3 in Part A against 15.4 in Part B. The small difference is how "rider" is handled.
 
@@ -50,7 +50,7 @@ That is 120,013 scored boxes. 39 boxes with no width or height were removed by t
 
 ### Two things that are different from Kim's workflow PDF
 
-1. **The label file.** The workflow asks for `det_val.json` (the BDD100K "Detection 2020" labels). I could not get it: one download server did not answer, and the file on the other one (`bdd100k_det_20_labels.zip`) only had sample images in it, no labels. So this run uses the labels we already had for the same 10,000 validation images, from the Hugging Face copy named in our proposal (dronefreak/BDD100K). These are the older 2018-style labels. Kim's README accepts this kind of file too (`bdd100k_labels_images_val.json`). I rewrote them into BDD100K's own JSON layout with `scripts/make_bdd100k_native_labels.py`. No box was changed. If a teammate has `det_val.json`, the run should be repeated with it. The 2020 file is a revised version of the labels, so the numbers may move a little.
+1. **The label file.** The workflow asks for `det_val.json` (the BDD100K "Detection 2020" labels). It could not be downloaded: one download server did not answer, and the file on the other one (`bdd100k_det_20_labels.zip`) only had sample images in it, no labels. So this run uses the labels we already had for the same 10,000 validation images, from the Hugging Face copy named in our proposal (dronefreak/BDD100K). These are the older 2018-style labels. Kim's README accepts this kind of file too (`bdd100k_labels_images_val.json`). They were rewritten into BDD100K's own JSON layout with `scripts/make_bdd100k_native_labels.py`. No box was changed. If a teammate has `det_val.json`, the run should be repeated with it. The 2020 file is a revised version of the labels, so the numbers may move a little.
 2. **Python 3.13 instead of 3.12**, because 3.12 is not installed on this computer. The package versions are the ones in `requirements.txt`. PyTorch is the CUDA build, which the README allows.
 
 ## A1. Detection accuracy (person, car, truck)
@@ -145,14 +145,14 @@ Same code with `--class-set bdd-overlap`. This adds bicycle, motorcycle, bus, tr
 ## A5. Files
 
 - Result files to send to the team (what Kim's README asks for): [results/bdd100k_team/for_team](results/bdd100k_team/for_team). `bdd_full` is the main run, `bdd_more_full` is the 8-class run. Each has `comparison.csv`, `run.json`, and for each model `per_class.csv`, `metrics.json`, `coco_summary.txt`, the per-image `timing.csv` and 10 example pictures in `overlays` (labels on the left, predictions on the right).
-- Everything the code wrote, including all predictions (about 95 MB per model and run, so they stay on my computer): `Final project - Kim/runs/bdd_full` and `Final project - Kim/runs/bdd_more_full`.
+- Everything the code wrote, including all predictions (about 95 MB per model and run, so they stay on Ruoxiang's computer): `Final project - Kim/runs/bdd_full` and `Final project - Kim/runs/bdd_more_full`.
 - The prepared label files that the code scored against: `Final project - Kim/prepared/bdd_val.json` and `bdd_val_more.json`.
 - Figures: [results/bdd100k_team/figures](results/bdd100k_team/figures).
 - How to run it again: [README.md](README.md).
 
 ---
 
-# Part B. Extra analysis with my own scripts (DETR only)
+# Part B. Extra analysis with separate scripts (DETR only)
 
 This is the earlier run. It is scored a little differently from Part A:
 
