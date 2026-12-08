@@ -1,0 +1,47 @@
+# Python environments and caches
+.venv/
+**/.venv/
+__pycache__/
+*.pyc
+
+# Datasets and model files (download them with the commands in README.md)
+data/
+weights/
+Final project - Kim/assets/
+
+# Label files made from the datasets (made again by "run.py prepare")
+Final project - Kim/prepared/
+team_drive/char_kitti/Char/kitti_val.json
+
+# Large raw outputs (made again by the evaluation commands)
+**/predictions.json
+results/bdd100k/detections.npz
+
+# Example pictures drawn by the team code (dataset images with boxes)
+**/overlays/
+
+# Team Drive files that are not ours to publish (papers, course hand-outs, zips)
+team_drive/*
+!team_drive/char_kitti/
+team_drive/char_kitti/*
+!team_drive/char_kitti/Char/
+team_drive/char_kitti/Char/*.zip
+
+# Word and PDF copies of the write-ups (made from the .md files)
+/BDD100K_results.docx
+/BDD100K_results.pdf
+/TEAM_SUMMARY.docx
+/TEAM_SUMMARY.pdf
+
+# Run logs of this computer
+logs/
+poster/build_log.txt
+
+# LaTeX build files
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.synctex.gz
+paper/main.pdf

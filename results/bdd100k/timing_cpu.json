@@ -1,0 +1,36 @@
+{
+  "model": "detr_resnet50",
+  "images_timed": 30,
+  "warmup_images_skipped": 20,
+  "batch_size": 1,
+  "precision": "float32",
+  "input_size_hw": [
+    750,
+    1333
+  ],
+  "model_forward": {
+    "mean_ms": 607.0583466665994,
+    "median_ms": 605.8963000004951,
+    "p95_ms": 621.896425000341,
+    "std_ms": 8.614321603381192
+  },
+  "fps_model_only": 1.6472881156993742,
+  "postprocess": {
+    "mean_ms": 0.1871466666974205,
+    "median_ms": 0.18164999983127927,
+    "p95_ms": 0.2134650000698457,
+    "std_ms": 0.014227127492481862
+  },
+  "preprocess_cpu_load_resize_normalize": {
+    "mean_ms": 16.600456666795555,
+    "median_ms": 16.63490000009915,
+    "p95_ms": 18.766060000416473,
+    "std_ms": 1.38991163163161
+  },
+  "fps_end_to_end": 1.6029598332727042,
+  "parameters_million": 41.524768,
+  "device": "cpu",
+  "gpu_memory_peak_mb": null,
+  "torch": "2.11.0+cu128",
+  "torchvision": "0.26.0+cu128"
+}

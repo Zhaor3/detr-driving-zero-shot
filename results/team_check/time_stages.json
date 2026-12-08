@@ -1,0 +1,61 @@
+{
+ "hardware": "NVIDIA GeForce RTX 5070 Ti",
+ "torch": "2.8.0+cu128",
+ "torch_threads": 16,
+ "images_per_set": 300,
+ "note": "median milliseconds per image",
+ "sets": {
+  "KITTI": {
+   "detr": {
+    "image_size": [
+     1242,
+     375
+    ],
+    "images": 300,
+    "prepare_on_cpu_ms": 6.685599997581448,
+    "copy_to_gpu_ms": 0.5701000045519322,
+    "model_ms": 30.665549995319452,
+    "boxes_out_ms": 0.6126000007498078,
+    "total_ms": 38.72159999446012
+   },
+   "fasterrcnn": {
+    "image_size": [
+     1242,
+     375
+    ],
+    "images": 300,
+    "prepare_on_cpu_ms": 1.3451999984681606,
+    "copy_to_gpu_ms": 0.516200001584366,
+    "model_ms": 90.18134999496397,
+    "boxes_out_ms": 0.17840000509750098,
+    "total_ms": 92.27364999242127
+   }
+  },
+  "BDD100K": {
+   "detr": {
+    "image_size": [
+     1280,
+     720
+    ],
+    "images": 300,
+    "prepare_on_cpu_ms": 12.482550002459902,
+    "copy_to_gpu_ms": 1.0115500044776127,
+    "model_ms": 30.184000002918765,
+    "boxes_out_ms": 0.6303499976638705,
+    "total_ms": 44.5696999959182
+   },
+   "fasterrcnn": {
+    "image_size": [
+     1280,
+     720
+    ],
+    "images": 300,
+    "prepare_on_cpu_ms": 2.3837499975343235,
+    "copy_to_gpu_ms": 1.0546000048634596,
+    "model_ms": 96.09104999253759,
+    "boxes_out_ms": 0.1801999896997586,
+    "total_ms": 99.81949999928474
+   }
+  }
+ }
+}

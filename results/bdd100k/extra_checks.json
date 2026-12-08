@@ -1,0 +1,54 @@
+{
+  "nms": {
+    "no NMS (DETR as it is)": {
+      "AP": 15.357343199165582,
+      "AP50": 31.118802436763392,
+      "AP75": 13.41099899052999,
+      "AP_small": 2.9826312699670425,
+      "AP_medium": 15.593820461112765,
+      "AP_large": 35.815189152067376,
+      "predictions": 946443
+    },
+    "NMS per class, IoU 0.7": {
+      "AP": 15.360457482973219,
+      "AP50": 31.25610808396194,
+      "AP75": 13.379359509217364,
+      "AP_small": 2.9801562862308613,
+      "AP_medium": 15.579606789110045,
+      "AP_large": 35.803111936430355,
+      "predictions": 808390
+    },
+    "NMS per class, IoU 0.5": {
+      "AP": 15.154365213333989,
+      "AP50": 30.916601797087235,
+      "AP75": 13.18535104858557,
+      "AP_small": 2.9016789396273075,
+      "AP_medium": 15.369462945277856,
+      "AP_large": 35.35018386494601,
+      "predictions": 645330
+    },
+    "NMS across classes, IoU 0.7": {
+      "AP": 14.889156040980337,
+      "AP50": 30.559823626679822,
+      "AP75": 12.827648772918602,
+      "AP_small": 2.9427424692437665,
+      "AP_medium": 15.275089129448471,
+      "AP_large": 34.593520514065986,
+      "predictions": 773978
+    }
+  },
+  "truck_on_car": {
+    "score_threshold": 0.5,
+    "truck_predictions": 14525,
+    "truck_predictions_on_a_labeled_car": 9634,
+    "of_those_the_car_also_has_a_car_prediction": 8505,
+    "of_those_truck_is_the_only_prediction": 1129
+  },
+  "hood_boxes": {
+    "score_threshold": 0.5,
+    "boxes": 2656,
+    "images_with_one": 2560,
+    "images": 10000,
+    "boxes_that_match_a_labeled_object": 3
+  }
+}

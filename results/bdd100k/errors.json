@@ -1,0 +1,194 @@
+{
+  "score_threshold": 0.5,
+  "images": 10000,
+  "ground_truth_boxes": 150618,
+  "ground_truth_per_image": 15.0618,
+  "predictions": 198831,
+  "predictions_per_image": 19.8831,
+  "objects_found": 82015,
+  "recall": 54.45232309551315,
+  "precision": 41.248598055635185,
+  "prediction_kinds": {
+    "correct": {
+      "count": 82015,
+      "share": 41.248598055635185
+    },
+    "duplicate": {
+      "count": 9905,
+      "share": 4.981617554606676
+    },
+    "wrong class": {
+      "count": 12177,
+      "share": 6.124296513119182
+    },
+    "partial overlap": {
+      "count": 56153,
+      "share": 28.241571988271446
+    },
+    "nothing labeled there": {
+      "count": 38581,
+      "share": 19.403915888367507
+    }
+  },
+  "prediction_kinds_by_class": {
+    "car": {
+      "correct": 60725,
+      "duplicate": 7326,
+      "wrong class": 1243,
+      "partial overlap": 36421,
+      "nothing labeled there": 12005
+    },
+    "traffic light": {
+      "correct": 9928,
+      "duplicate": 893,
+      "wrong class": 49,
+      "partial overlap": 13181,
+      "nothing labeled there": 16013
+    },
+    "truck": {
+      "correct": 2387,
+      "duplicate": 135,
+      "wrong class": 10194,
+      "partial overlap": 366,
+      "nothing labeled there": 1443
+    },
+    "person": {
+      "correct": 7831,
+      "duplicate": 1453,
+      "wrong class": 235,
+      "partial overlap": 5891,
+      "nothing labeled there": 8449
+    },
+    "bus": {
+      "correct": 605,
+      "duplicate": 16,
+      "wrong class": 342,
+      "partial overlap": 36,
+      "nothing labeled there": 184
+    },
+    "motorcycle": {
+      "correct": 160,
+      "duplicate": 18,
+      "wrong class": 60,
+      "partial overlap": 51,
+      "nothing labeled there": 188
+    },
+    "bicycle": {
+      "correct": 377,
+      "duplicate": 64,
+      "wrong class": 29,
+      "partial overlap": 207,
+      "nothing labeled there": 260
+    },
+    "train": {
+      "correct": 2,
+      "duplicate": 0,
+      "wrong class": 25,
+      "partial overlap": 0,
+      "nothing labeled there": 39
+    }
+  },
+  "wrong_class_pairs": [
+    {
+      "predicted": "truck",
+      "labeled": "car",
+      "count": 9604
+    },
+    {
+      "predicted": "car",
+      "labeled": "truck",
+      "count": 857
+    },
+    {
+      "predicted": "truck",
+      "labeled": "bus",
+      "count": 583
+    },
+    {
+      "predicted": "car",
+      "labeled": "bus",
+      "count": 259
+    },
+    {
+      "predicted": "bus",
+      "labeled": "car",
+      "count": 196
+    },
+    {
+      "predicted": "person",
+      "labeled": "car",
+      "count": 170
+    },
+    {
+      "predicted": "bus",
+      "labeled": "truck",
+      "count": 146
+    },
+    {
+      "predicted": "car",
+      "labeled": "person",
+      "count": 70
+    },
+    {
+      "predicted": "car",
+      "labeled": "motorcycle",
+      "count": 39
+    },
+    {
+      "predicted": "traffic light",
+      "labeled": "car",
+      "count": 38
+    }
+  ],
+  "recall_by_size": [
+    {
+      "size_px": "< 8",
+      "boxes": 1160,
+      "share": 0.7701602730085382,
+      "found": 13,
+      "recall": 1.1206896551724137
+    },
+    {
+      "size_px": "8-16",
+      "boxes": 26694,
+      "share": 17.722981316974067,
+      "found": 4573,
+      "recall": 17.13119052970705
+    },
+    {
+      "size_px": "16-32",
+      "boxes": 48798,
+      "share": 32.39851810540573,
+      "found": 21054,
+      "recall": 43.14521086929792
+    },
+    {
+      "size_px": "32-64",
+      "boxes": 37385,
+      "share": 24.821070522779483,
+      "found": 25711,
+      "recall": 68.77357228835095
+    },
+    {
+      "size_px": "64-96",
+      "boxes": 14017,
+      "share": 9.306324609276448,
+      "found": 11160,
+      "recall": 79.61760719126775
+    },
+    {
+      "size_px": "96-192",
+      "boxes": 14441,
+      "share": 9.587831467686465,
+      "found": 12445,
+      "recall": 86.17824250398172
+    },
+    {
+      "size_px": "> 192",
+      "boxes": 8123,
+      "share": 5.393113704869272,
+      "found": 7059,
+      "recall": 86.90139111165826
+    }
+  ]
+}

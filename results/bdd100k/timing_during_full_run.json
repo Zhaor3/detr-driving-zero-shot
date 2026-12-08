@@ -1,0 +1,38 @@
+{
+  "model": "detr_resnet50",
+  "images_timed": 9980,
+  "warmup_images_skipped": 20,
+  "batch_size": 1,
+  "mixed_precision": false,
+  "input_sizes_hw": [
+    [
+      750,
+      1333
+    ]
+  ],
+  "model_forward": {
+    "mean_ms": 33.35979634268227,
+    "median_ms": 30.560950001017773,
+    "p95_ms": 50.77120000096329,
+    "std_ms": 8.28354464621959
+  },
+  "fps_model_only": 29.976202184440425,
+  "postprocess": {
+    "mean_ms": 0.49516548095960095,
+    "median_ms": 0.3873000005114591,
+    "p95_ms": 0.8795600011580964,
+    "std_ms": 0.2157631405116516
+  },
+  "preprocess_cpu_load_resize_normalize": {
+    "mean_ms": 22.790867454903797,
+    "median_ms": 19.877499998983694,
+    "p95_ms": 35.048280001137755,
+    "std_ms": 6.635903120693224
+  },
+  "fps_end_to_end_estimate": 17.65355036259916,
+  "wall_clock_s_whole_run": 385.5615591000005,
+  "parameters_million": 41.524768,
+  "device": "NVIDIA GeForce RTX 5070 Ti",
+  "torch": "2.11.0+cu128",
+  "torchvision": "0.26.0+cu128"
+}

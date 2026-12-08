@@ -1,0 +1,4 @@
+category,positive_boxes,ignored_boxes,AP,AP50,AP_small,AP_medium,AP_large
+person,47,1,0.43061,0.763417,0.070603,0.578401,
+car,210,0,0.486877,0.799235,0.24963,0.581299,0.781301
+truck,10,0,0.332343,0.391502,0.03433,0.454455,0.73901

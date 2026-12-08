@@ -1,0 +1,10 @@
+Use Final-project-Kim.zip and follow its README to install dependencies.
+KITTI training PNGs and labels come from https://www.cvlibs.net/datasets/kitti/eval_object.php?obj_benchmark=2d
+Validation IDs come from the SECOND list linked in the project workflow.
+https://github.com/traveller59/second.pytorch/blob/master/second/data/ImageSets/val.txt
+
+python run.py setup --device cuda --threads 4
+python run.py prepare --dataset kitti --images data/KITTI/training/image_2 --labels data/KITTI/training/label_2 --split data/KITTI/val.txt --name kitti_val
+python run.py evaluate --model both --device cuda --threads 4 --images data/KITTI/training/image_2 --annotations prepared/kitti_val.json --name kitti_full --overlays 20
+
+CSV AP values are fractions. Multiply by 100 to convert to AP points. Match hardware, software and timing settings when comparing latency across datasets.

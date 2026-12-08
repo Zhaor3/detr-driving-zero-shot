@@ -1,0 +1,1 @@
+{"accuracy":{"AP":0.351469,"AP50":0.624618,"AP75":0.346988,"AP_small":0.133447,"AP_medium":0.388761,"AP_large":0.618231,"AR1":0.170947,"AR10":0.439275,"AR100":0.496614,"AR_small":0.268901,"AR_medium":0.556853,"AR_large":0.736247},"timing":{"mean_ms":101.531,"median_ms":99.864,"p95_ms":114.211,"images_per_second":9.849}}

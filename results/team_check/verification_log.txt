@@ -1,0 +1,154 @@
+﻿
+=== KITTI (Char): char_kitti/Char
+  PASS  label file kitti_val.json is the one the run used (SHA-256)
+  PASS  label file and run agree on protocol, dataset, class set
+  PASS  same classes in label file and run.json: person, car, truck
+  PASS  3769 images in label file = images in run.json
+  PASS  every label box is inside its image and has the right area
+  note  positive boxes 17271: small 2817, medium 8921, large 5533; ignored boxes 19471; image sizes: 1242x375 (2893), 1224x370 (325), 1241x376 (296)
+  PASS  detr: comparison.csv has 3769 images
+  PASS  detr: box counts in per_class.csv match the label file
+  PASS  detr: comparison.csv = metrics.json
+  PASS  detr: coco_summary.txt = comparison.csv (3 decimals)
+  PASS  detr: AP 0.2474 = mean of the per-class AP
+  PASS  detr: AP50 0.4797 = mean of the per-class AP50
+  PASS  detr: AP_small 0.1637 = mean of the per-class AP_small
+  PASS  detr: AP_medium 0.2223 = mean of the per-class AP_medium
+  PASS  detr: AP_large 0.3501 = mean of the per-class AP_large
+  PASS  detr: timing recomputed from timing.csv (3769 rows): mean 59.4 ms, median 59.4, p95 69.7
+  PASS  detr: timing.csv lists the same images in the same order as the label file
+  note  detr: no predictions.json in this folder, so AP could not be scored again
+  PASS  fasterrcnn: comparison.csv has 3769 images
+  PASS  fasterrcnn: box counts in per_class.csv match the label file
+  PASS  fasterrcnn: comparison.csv = metrics.json
+  PASS  fasterrcnn: coco_summary.txt = comparison.csv (3 decimals)
+  PASS  fasterrcnn: AP 0.2776 = mean of the per-class AP
+  PASS  fasterrcnn: AP50 0.5151 = mean of the per-class AP50
+  PASS  fasterrcnn: AP_small 0.2052 = mean of the per-class AP_small
+  PASS  fasterrcnn: AP_medium 0.2599 = mean of the per-class AP_medium
+  PASS  fasterrcnn: AP_large 0.3524 = mean of the per-class AP_large
+  PASS  fasterrcnn: timing recomputed from timing.csv (3769 rows): mean 125.0 ms, median 120.9, p95 143.8
+  PASS  fasterrcnn: timing.csv lists the same images in the same order as the label file
+  note  fasterrcnn: no predictions.json in this folder, so AP could not be scored again
+
+=== KITTI rerun (Ruoxiang's GPU): runs/kitti_full
+  PASS  label file kitti_val.json is the one the run used (SHA-256)
+  PASS  label file and run agree on protocol, dataset, class set
+  PASS  same classes in label file and run.json: person, car, truck
+  PASS  3769 images in label file = images in run.json
+  PASS  every label box is inside its image and has the right area
+  note  positive boxes 17271: small 2817, medium 8921, large 5533; ignored boxes 19471; image sizes: 1242x375 (2893), 1224x370 (325), 1241x376 (296)
+  PASS  detr: comparison.csv has 3769 images
+  PASS  detr: box counts in per_class.csv match the label file
+  PASS  detr: comparison.csv = metrics.json
+  PASS  detr: coco_summary.txt = comparison.csv (3 decimals)
+  PASS  detr: AP 0.2475 = mean of the per-class AP
+  PASS  detr: AP50 0.4797 = mean of the per-class AP50
+  PASS  detr: AP_small 0.1640 = mean of the per-class AP_small
+  PASS  detr: AP_medium 0.2224 = mean of the per-class AP_medium
+  PASS  detr: AP_large 0.3501 = mean of the per-class AP_large
+  PASS  detr: timing recomputed from timing.csv (3769 rows): mean 40.3 ms, median 39.1, p95 48.6
+  PASS  detr: timing.csv lists the same images in the same order as the label file
+  PASS  detr: 279909 predictions, at most 100 per image, only scored classes, boxes inside the image
+  PASS  detr: scored again with pycocotools: AP 0.247452, AP50 0.479714 (largest difference over the 12 numbers: 4.9e-07)
+  PASS  fasterrcnn: comparison.csv has 3769 images
+  PASS  fasterrcnn: box counts in per_class.csv match the label file
+  PASS  fasterrcnn: comparison.csv = metrics.json
+  PASS  fasterrcnn: coco_summary.txt = comparison.csv (3 decimals)
+  PASS  fasterrcnn: AP 0.2776 = mean of the per-class AP
+  PASS  fasterrcnn: AP50 0.5151 = mean of the per-class AP50
+  PASS  fasterrcnn: AP_small 0.2051 = mean of the per-class AP_small
+  PASS  fasterrcnn: AP_medium 0.2599 = mean of the per-class AP_medium
+  PASS  fasterrcnn: AP_large 0.3524 = mean of the per-class AP_large
+  PASS  fasterrcnn: timing recomputed from timing.csv (3769 rows): mean 93.3 ms, median 91.7, p95 105.0
+  PASS  fasterrcnn: timing.csv lists the same images in the same order as the label file
+  PASS  fasterrcnn: 243477 predictions, at most 100 per image, only scored classes, boxes inside the image
+  PASS  fasterrcnn: scored again with pycocotools: AP 0.277637, AP50 0.515102 (largest difference over the 12 numbers: 4.5e-07)
+
+=== BDD100K 3 classes (Ruoxiang): runs/bdd_full
+  PASS  label file bdd_val.json is the one the run used (SHA-256)
+  PASS  label file and run agree on protocol, dataset, class set
+  PASS  same classes in label file and run.json: person, car, truck
+  PASS  10000 images in label file = images in run.json
+  PASS  every label box is inside its image and has the right area
+  note  positive boxes 120013: small 52050, medium 46436, large 21527; ignored boxes 649; image sizes: 1280x720 (10000)
+  PASS  detr: comparison.csv has 10000 images
+  PASS  detr: box counts in per_class.csv match the label file
+  PASS  detr: comparison.csv = metrics.json
+  PASS  detr: coco_summary.txt = comparison.csv (3 decimals)
+  PASS  detr: AP 0.2259 = mean of the per-class AP
+  PASS  detr: AP50 0.4432 = mean of the per-class AP50
+  PASS  detr: AP_small 0.0455 = mean of the per-class AP_small
+  PASS  detr: AP_medium 0.2549 = mean of the per-class AP_medium
+  PASS  detr: AP_large 0.5131 = mean of the per-class AP_large
+  PASS  detr: timing recomputed from timing.csv (10000 rows): mean 47.5 ms, median 47.7, p95 51.5
+  PASS  detr: timing.csv lists the same images in the same order as the label file
+  PASS  detr: 721800 predictions, at most 100 per image, only scored classes, boxes inside the image
+  PASS  detr: scored again with pycocotools: AP 0.225869, AP50 0.443180 (largest difference over the 12 numbers: 3.7e-07)
+  PASS  fasterrcnn: comparison.csv has 10000 images
+  PASS  fasterrcnn: box counts in per_class.csv match the label file
+  PASS  fasterrcnn: comparison.csv = metrics.json
+  PASS  fasterrcnn: coco_summary.txt = comparison.csv (3 decimals)
+  PASS  fasterrcnn: AP 0.3471 = mean of the per-class AP
+  PASS  fasterrcnn: AP50 0.6178 = mean of the per-class AP50
+  PASS  fasterrcnn: AP_small 0.1341 = mean of the per-class AP_small
+  PASS  fasterrcnn: AP_medium 0.3828 = mean of the per-class AP_medium
+  PASS  fasterrcnn: AP_large 0.6182 = mean of the per-class AP_large
+  PASS  fasterrcnn: timing recomputed from timing.csv (10000 rows): mean 99.8 ms, median 99.7, p95 108.3
+  PASS  fasterrcnn: timing.csv lists the same images in the same order as the label file
+  PASS  fasterrcnn: 689651 predictions, at most 100 per image, only scored classes, boxes inside the image
+  PASS  fasterrcnn: scored again with pycocotools: AP 0.347132, AP50 0.617772 (largest difference over the 12 numbers: 4.9e-07)
+
+=== BDD100K 8 classes (Ruoxiang): runs/bdd_more_full
+  PASS  label file bdd_val_more.json is the one the run used (SHA-256)
+  PASS  label file and run agree on protocol, dataset, class set
+  PASS  same classes in label file and run.json: person, bicycle, car, motorcycle, bus, train, truck, traffic light
+  PASS  10000 images in label file = images in run.json
+  PASS  every label box is inside its image and has the right area
+  note  positive boxes 149969: small 76411, medium 51094, large 22464; ignored boxes 649; image sizes: 1280x720 (10000)
+  PASS  detr: comparison.csv has 10000 images
+  PASS  detr: box counts in per_class.csv match the label file
+  PASS  detr: comparison.csv = metrics.json
+  PASS  detr: coco_summary.txt = comparison.csv (3 decimals)
+  PASS  detr: AP 0.1533 = mean of the per-class AP
+  PASS  detr: AP50 0.3108 = mean of the per-class AP50
+  PASS  detr: AP_small 0.0299 = mean of the per-class AP_small
+  PASS  detr: AP_medium 0.1557 = mean of the per-class AP_medium
+  PASS  detr: AP_large 0.3595 = mean of the per-class AP_large
+  PASS  detr: timing recomputed from timing.csv (10000 rows): mean 41.6 ms, median 40.5, p95 47.8
+  PASS  detr: timing.csv lists the same images in the same order as the label file
+  PASS  detr: 946434 predictions, at most 100 per image, only scored classes, boxes inside the image
+  PASS  detr: scored again with pycocotools: AP 0.153330, AP50 0.310803 (largest difference over the 12 numbers: 4.9e-07)
+  PASS  fasterrcnn: comparison.csv has 10000 images
+  PASS  fasterrcnn: box counts in per_class.csv match the label file
+  PASS  fasterrcnn: comparison.csv = metrics.json
+  PASS  fasterrcnn: coco_summary.txt = comparison.csv (3 decimals)
+  PASS  fasterrcnn: AP 0.2435 = mean of the per-class AP
+  PASS  fasterrcnn: AP50 0.4533 = mean of the per-class AP50
+  PASS  fasterrcnn: AP_small 0.0857 = mean of the per-class AP_small
+  PASS  fasterrcnn: AP_medium 0.2602 = mean of the per-class AP_medium
+  PASS  fasterrcnn: AP_large 0.4496 = mean of the per-class AP_large
+  PASS  fasterrcnn: timing recomputed from timing.csv (10000 rows): mean 94.7 ms, median 92.9, p95 106.1
+  PASS  fasterrcnn: timing.csv lists the same images in the same order as the label file
+  PASS  fasterrcnn: 877162 predictions, at most 100 per image, only scored classes, boxes inside the image
+  PASS  fasterrcnn: scored again with pycocotools: AP 0.243453, AP50 0.453306 (largest difference over the 12 numbers: 4.8e-07)
+
+=== settings across runs
+  PASS  same protocol everywhere: driving-coco-v1
+  PASS  same detr weight file everywhere (detr-r50-e632da11.pth, SHA-256 equal)
+  PASS  same fasterrcnn weight file everywhere (fasterrcnn_resnet50_fpn_v2_coco-dd69338a.pth, SHA-256 equal)
+  PASS  same DETR source commit everywhere
+  PASS  same warm-up (5), batch size (1) and pycocotools (2.0.10)
+  PASS  runs with the common class set score the same classes: KITTI (Char), KITTI rerun (Ruoxiang's GPU), BDD100K 3 classes (Ruoxiang)
+  note  dataset differs: KITTI (Char) = kitti; KITTI rerun (Ruoxiang's GPU) = kitti; BDD100K 3 classes (Ruoxiang) = bdd100k; BDD100K 8 classes (Ruoxiang) = bdd100k
+  note  class_set differs: KITTI (Char) = common; KITTI rerun (Ruoxiang's GPU) = common; BDD100K 3 classes (Ruoxiang) = common; BDD100K 8 classes (Ruoxiang) = bdd-overlap
+  note  images differs: KITTI (Char) = 3769; KITTI rerun (Ruoxiang's GPU) = 3769; BDD100K 3 classes (Ruoxiang) = 10000; BDD100K 8 classes (Ruoxiang) = 10000
+  note  hardware differs: KITTI (Char) = NVIDIA GeForce RTX 4070 Laptop GPU; KITTI rerun (Ruoxiang's GPU) = NVIDIA GeForce RTX 5070 Ti; BDD100K 3 classes (Ruoxiang) = NVIDIA GeForce RTX 5070 Ti; BDD100K 8 classes (Ruoxiang) = NVIDIA GeForce RTX 5070 Ti
+  note  torch_threads differs: KITTI (Char) = 4; KITTI rerun (Ruoxiang's GPU) = 16; BDD100K 3 classes (Ruoxiang) = 16; BDD100K 8 classes (Ruoxiang) = 16
+  note  python differs: KITTI (Char) = 3.12.14; KITTI rerun (Ruoxiang's GPU) = 3.13.15; BDD100K 3 classes (Ruoxiang) = 3.13.15; BDD100K 8 classes (Ruoxiang) = 3.13.15
+  note  torch differs: KITTI (Char) = 2.8.0+cu126; KITTI rerun (Ruoxiang's GPU) = 2.8.0+cu128; BDD100K 3 classes (Ruoxiang) = 2.8.0+cu128; BDD100K 8 classes (Ruoxiang) = 2.8.0+cu128
+  note  torchvision differs: KITTI (Char) = 0.23.0+cu126; KITTI rerun (Ruoxiang's GPU) = 0.23.0+cu128; BDD100K 3 classes (Ruoxiang) = 0.23.0+cu128; BDD100K 8 classes (Ruoxiang) = 0.23.0+cu128
+  note  platform differs: KITTI (Char) = Windows-11-10.0.26200-SP0; KITTI rerun (Ruoxiang's GPU) = Windows-11-10.0.26300-SP0; BDD100K 3 classes (Ruoxiang) = Windows-11-10.0.26300-SP0; BDD100K 8 classes (Ruoxiang) = Windows-11-10.0.26300-SP0
+  note  split_source differs: KITTI (Char) = val.txt; KITTI rerun (Ruoxiang's GPU) = val.txt; BDD100K 3 classes (Ruoxiang) = bdd100k_labels_images_val_hfmirror.json; BDD100K 8 classes (Ruoxiang) = bdd100k_labels_images_val_hfmirror.json
+
+ALL CHECKS PASSED

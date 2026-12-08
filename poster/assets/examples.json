@@ -1,0 +1,28 @@
+{
+  "KITTI": {
+    "image": "001564",
+    "labels": 11,
+    "found": {
+      "detr": 8,
+      "fasterrcnn": 9
+    },
+    "busy_images": 53,
+    "average_found_percent": {
+      "detr": 73,
+      "fasterrcnn": 81
+    }
+  },
+  "BDD100K": {
+    "image": "b415cc29-7371aa85",
+    "labels": 14,
+    "found": {
+      "detr": 8,
+      "fasterrcnn": 9
+    },
+    "busy_images": 4804,
+    "average_found_percent": {
+      "detr": 57,
+      "fasterrcnn": 65
+    }
+  }
+}

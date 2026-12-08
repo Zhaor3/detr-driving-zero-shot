@@ -1,0 +1,456 @@
+{
+ "page": {
+  "w": 48,
+  "h": 36
+ },
+ "font": "Arial",
+ "colors": {
+  "navy": "00274C",
+  "maize": "FFCB05",
+  "ink": "1A1A1A",
+  "gray": "555555",
+  "rule": "C9CED6",
+  "detr": "2F65A7",
+  "frcnn": "E0A800",
+  "white": "FFFFFF",
+  "footer": "F1F2F4"
+ },
+ "banner": {
+  "h": 4.0,
+  "title": "Zero-Shot Evaluation of DETR on KITTI and BDD100K",
+  "authors": "Chichung (Kim) Yiu,  Zhaorui Zhang,  Ruoxiang Zhao",
+  "affil": "University of Michigan   |   ROB 535: Self-Driving Cars: Perception and Control, Fall 2026",
+  "logo": {
+   "path": "assets/um_logo.png",
+   "aspect": 0.9418777943368107
+  }
+ },
+ "footer": {
+  "h": 1.05,
+  "text": "ROB 535 / NA 565 final project   |   DETR: End-to-End Object Detection with Transformers, tested on two driving datasets that are not in the paper",
+  "logo": {
+   "path": "assets/m_robotics.png",
+   "aspect": 4.858823529411764
+  }
+ },
+ "body": {
+  "top": 4.6,
+  "margin": 0.7,
+  "gutter": 0.6,
+  "pad": 0.16,
+  "size": 27,
+  "header_size": 40
+ },
+ "columns": [
+  [
+   {
+    "type": "header",
+    "text": "1  Motivation"
+   },
+   {
+    "type": "bullets",
+    "items": [
+     "DETR [1] treats object detection as set prediction with a transformer. It needs no anchor boxes and no non-maximum suppression (NMS).",
+     "The DETR paper tests on COCO only. Driving scenes are different: many small, far-away objects, night scenes and bad weather.",
+     "**Question:** how well does the original DETR work on driving data without any retraining, compared with a standard CNN detector?",
+     "We measure three things on two driving datasets: **detection accuracy**, **inference time** and **accuracy by object size**."
+    ]
+   },
+   {
+    "type": "header",
+    "text": "2  Approach"
+   },
+   {
+    "type": "diagram",
+    "height": 3.7,
+    "size": 25,
+    "boxes": [
+     {
+      "x": 0.0,
+      "w": 0.2,
+      "y": 0.95,
+      "h": 1.8,
+      "text": "**Driving image**\rKITTI or BDD100K",
+      "style": "plain"
+     },
+     {
+      "x": 0.27,
+      "w": 0.29,
+      "y": 0.0,
+      "h": 1.5,
+      "text": "**DETR**\rResNet-50 + transformer",
+      "style": "detr"
+     },
+     {
+      "x": 0.27,
+      "w": 0.29,
+      "y": 2.2,
+      "h": 1.5,
+      "text": "**Faster R-CNN**\rResNet-50-FPN (v2)",
+      "style": "frcnn"
+     },
+     {
+      "x": 0.63,
+      "w": 0.16,
+      "y": 0.95,
+      "h": 1.8,
+      "text": "Keep person, car, truck",
+      "style": "plain"
+     },
+     {
+      "x": 0.86,
+      "w": 0.14,
+      "y": 0.95,
+      "h": 1.8,
+      "text": "AP and time per image",
+      "style": "plain"
+     }
+    ],
+    "arrows": [
+     [
+      0.2,
+      1.55,
+      0.27,
+      0.75
+     ],
+     [
+      0.2,
+      2.15,
+      0.27,
+      2.95
+     ],
+     [
+      0.56,
+      0.75,
+      0.63,
+      1.55
+     ],
+     [
+      0.56,
+      2.95,
+      0.63,
+      2.15
+     ],
+     [
+      0.79,
+      1.85,
+      0.86,
+      1.85
+     ]
+    ]
+   },
+   {
+    "type": "bullets",
+    "items": [
+     "**Zero-shot:** both models use their public COCO weights. Nothing is trained on driving data. The same code and settings run on both datasets.",
+     "**Baseline:** Faster R-CNN [2] with a ResNet-50-FPN backbone (torchvision v2 weights).",
+     "**Classes:** person, car and truck, the classes that COCO, KITTI and BDD100K all label. Unclear regions (KITTI \u201cDontCare\u201d, BDD100K \u201crider\u201d) are ignored.",
+     "**Accuracy:** COCO metrics [5]. AP is averaged over IoU 0.50 to 0.95. Small objects are under 32 \u00d7 32 pixels, large objects are over 96 \u00d7 96 pixels.",
+     "**Time:** one image at a time on one NVIDIA RTX 5070 Ti, from resizing the image to the final boxes, after 5 warm-up images."
+    ]
+   },
+   {
+    "type": "header",
+    "text": "3  Datasets"
+   },
+   {
+    "type": "table",
+    "size": 26,
+    "widths": [
+     0.3,
+     0.35,
+     0.35
+    ],
+    "align": [
+     "left",
+     "left",
+     "left"
+    ],
+    "rows": [
+     [
+      "",
+      "KITTI [3]",
+      "BDD100K [4]"
+     ],
+     [
+      "**Images used**",
+      "3,769 validation images",
+      "10,000 validation images"
+     ],
+     [
+      "**Image size**",
+      "1242 \u00d7 375",
+      "1280 \u00d7 720"
+     ],
+     [
+      "**Scenes**",
+      "daytime",
+      "day and night, rain, snow"
+     ],
+     [
+      "**Scored boxes**",
+      "17,271",
+      "120,013"
+     ],
+     [
+      "**Small / medium / large**",
+      "16% / 52% / 32%",
+      "**43%** / 39% / 18%"
+     ]
+    ]
+   },
+   {
+    "type": "header",
+    "text": "4  Detection accuracy"
+   },
+   {
+    "type": "table",
+    "size": 27,
+    "widths": [
+     0.15,
+     0.21,
+     0.1,
+     0.1,
+     0.1,
+     0.11,
+     0.12,
+     0.11
+    ],
+    "align": [
+     "left",
+     "left",
+     "center",
+     "center",
+     "center",
+     "center",
+     "center",
+     "center"
+    ],
+    "rows": [
+     [
+      "Dataset",
+      "Model",
+      "AP",
+      "AP50",
+      "AP75",
+      "AP\rsmall",
+      "AP\rmedium",
+      "AP\rlarge"
+     ],
+     [
+      "**KITTI**",
+      "DETR",
+      "24.7",
+      "48.0",
+      "22.5",
+      "16.4",
+      "22.2",
+      "35.0"
+     ],
+     [
+      "",
+      "Faster R-CNN",
+      "**27.8**",
+      "**51.5**",
+      "**27.4**",
+      "**20.5**",
+      "**26.0**",
+      "**35.2**"
+     ],
+     [
+      "**BDD100K**",
+      "DETR",
+      "22.6",
+      "44.3",
+      "20.2",
+      "4.5",
+      "25.5",
+      "51.3"
+     ],
+     [
+      "",
+      "Faster R-CNN",
+      "**34.7**",
+      "**61.8**",
+      "**33.4**",
+      "**13.4**",
+      "**38.3**",
+      "**61.8**"
+     ]
+    ]
+   },
+   {
+    "type": "text",
+    "text": "AP in %, classes person, car and truck. Bold = better model on that dataset.",
+    "size": 22,
+    "color": "gray"
+   },
+   {
+    "type": "bullets",
+    "items": [
+     "Faster R-CNN is more accurate on both datasets: by about **3 AP on KITTI** and **12 AP on BDD100K**.",
+     "Both models are far below their published COCO scores (42.0 and 46.7 AP over 80 classes). Driving data is harder for both.",
+     "With all 8 classes that BDD100K shares with COCO, the order stays the same: 15.3 against 24.3 AP."
+    ]
+   }
+  ],
+  [
+   {
+    "type": "header",
+    "text": "5  Accuracy by object size"
+   },
+   {
+    "type": "image",
+    "path": "assets/chart_sizes.png",
+    "aspect": 2.242424242424242
+   },
+   {
+    "type": "bullets",
+    "items": [
+     "**Large objects:** DETR is close to Faster R-CNN. It reaches 99% of its AP on KITTI and 83% on BDD100K.",
+     "**Small objects:** DETR falls far behind. It reaches 80% on KITTI and only 34% on BDD100K (4.5 against 13.4 AP).",
+     "BDD100K has far more small objects (43% of boxes, KITTI 16%). This explains most of the larger gap on BDD100K.",
+     "Likely reason: DETR predicts from one coarse feature map, while Faster R-CNN uses a feature pyramid. The DETR paper reports the same weakness on COCO."
+    ]
+   },
+   {
+    "type": "header",
+    "text": "6  Inference time"
+   },
+   {
+    "type": "split",
+    "frac": 0.5,
+    "image": {
+     "path": "assets/chart_time.png",
+     "aspect": 1.1935483870967742
+    },
+    "size": 27,
+    "items": [
+     "**DETR:** 40 to 48 ms per image, about 21 to 25 images per second.",
+     "**Faster R-CNN:** 93 to 102 ms, about 10 images per second.",
+     "DETR is **2.1 to 2.3 times faster** in all 4 runs.",
+     "Repeated runs on the same images differ by up to 7 ms."
+    ]
+   },
+   {
+    "type": "text",
+    "size": 22,
+    "color": "gray",
+    "text": "This Faster R-CNN is the heavier torchvision v2 model, so the speed result holds for these two models, not for every CNN detector."
+   },
+   {
+    "type": "header",
+    "text": "7  Day and night (BDD100K)"
+   },
+   {
+    "type": "split",
+    "frac": 0.5,
+    "image": {
+     "path": "assets/chart_day_night.png",
+     "aspect": 1.1935483870967742
+    },
+    "size": 27,
+    "items": [
+     "Both models lose about 11 to 12 AP at night.",
+     "DETR loses **42%** of its daytime AP, Faster R-CNN **31%**.",
+     "Small objects at night: 2.5 AP for DETR, 8.3 AP for Faster R-CNN.",
+     "39% of the BDD100K images are night scenes. KITTI has none, so this is measured on BDD100K only."
+    ]
+   }
+  ],
+  [
+   {
+    "type": "header",
+    "text": "8  Examples"
+   },
+   {
+    "type": "text",
+    "text": "**KITTI**, image 001564",
+    "size": 24
+   },
+   {
+    "type": "image",
+    "path": "assets/example_kitti.png",
+    "aspect": 5.243156199677939
+   },
+   {
+    "type": "text",
+    "text": "**BDD100K**, image b415cc29-7371aa85",
+    "size": 24
+   },
+   {
+    "type": "image",
+    "path": "assets/example_bdd100k.png",
+    "aspect": 3.142857142857143
+   },
+   {
+    "type": "text",
+    "size": 22,
+    "color": "gray",
+    "text": "Green = labeled object found, red = missed (same class, score at least 0.5, IoU at least 0.5). A script picked both images as typical busy scenes."
+   },
+   {
+    "type": "bullets",
+    "items": [
+     "The missed objects are small and far away, or hidden behind other cars."
+    ]
+   },
+   {
+    "type": "header",
+    "text": "9  Strengths and limitations of DETR"
+   },
+   {
+    "type": "subhead",
+    "text": "Strengths"
+   },
+   {
+    "type": "bullets",
+    "items": [
+     "Simple pipeline: no anchors and no NMS. One forward pass gives the final boxes.",
+     "About twice as fast as the Faster R-CNN baseline on the same GPU.",
+     "Large, close objects are detected nearly as well as by Faster R-CNN (99% of its AP on KITTI, 83% on BDD100K)."
+    ]
+   },
+   {
+    "type": "subhead",
+    "text": "Limitations"
+   },
+   {
+    "type": "bullets",
+    "items": [
+     "Small, far-away objects are often missed, and driving scenes are full of them.",
+     "The gap to Faster R-CNN is larger on the harder dataset (BDD100K), and DETR loses more of its accuracy at night.",
+     "Without training on driving data the accuracy is low for both models (best AP 34.7)."
+    ]
+   },
+   {
+    "type": "header",
+    "text": "10  Conclusion and next steps"
+   },
+   {
+    "type": "bullets",
+    "items": [
+     "Out of the box, DETR is **faster but less accurate** than Faster R-CNN on driving data. The gap comes mainly from **small objects**.",
+     "Far-away objects matter for self-driving, so the original DETR needs more work before use on the road.",
+     "Next steps: fine-tune DETR on driving data, test multi-scale versions such as DETR-DC5 and Deformable DETR [6], and score more classes."
+    ]
+   },
+   {
+    "type": "header",
+    "text": "References"
+   },
+   {
+    "type": "text",
+    "size": 22,
+    "paragraphs": [
+     "[1] N. Carion, F. Massa, G. Synnaeve, N. Usunier, A. Kirillov, S. Zagoruyko. End-to-End Object Detection with Transformers. ECCV 2020.",
+     "[2] S. Ren, K. He, R. Girshick, J. Sun. Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks. NeurIPS 2015.",
+     "[3] A. Geiger, P. Lenz, R. Urtasun. Are We Ready for Autonomous Driving? The KITTI Vision Benchmark Suite. CVPR 2012.",
+     "[4] F. Yu, H. Chen, X. Wang, W. Xian, Y. Chen, F. Liu, V. Madhavan, T. Darrell. BDD100K: A Diverse Driving Dataset for Heterogeneous Multitask Learning. CVPR 2020.",
+     "[5] T.-Y. Lin et al. Microsoft COCO: Common Objects in Context. ECCV 2014.",
+     "[6] X. Zhu, W. Su, L. Lu, B. Li, X. Wang, J. Dai. Deformable DETR: Deformable Transformers for End-to-End Object Detection. ICLR 2021."
+    ]
+   }
+  ]
+ ]
+}

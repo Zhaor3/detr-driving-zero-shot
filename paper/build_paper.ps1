@@ -1,0 +1,54 @@
+# Build the report PDF from main.tex and check the four-page limit.
+#
+#   .\paper\build_paper.ps1
+#
+# Needs pdflatex and bibtex (MiKTeX or TeX Live). On Overleaf, upload this folder and compile main.tex instead.
+# Writes main.pdf and a copy named ROB535_DETR_report.pdf.
+param([string]$Name = "main", [int]$PageLimit = 4)
+
+$dir = $PSScriptRoot
+$bin = @("$env:LOCALAPPDATA\Programs\MiKTeX\miktex\bin\x64", "C:\Program Files\MiKTeX\miktex\bin\x64") |
+    Where-Object { Test-Path -LiteralPath "$_\pdflatex.exe" } | Select-Object -First 1
+if (-not $bin) {
+    $found = Get-Command pdflatex -ErrorAction SilentlyContinue
+    if ($found) { $bin = Split-Path $found.Source }
+}
+if (-not $bin) { Write-Output "pdflatex was not found. Install MiKTeX or TeX Live, or compile main.tex on Overleaf."; exit 1 }
+
+function Invoke-Tex($tool, $arguments) {
+    $output = & "$bin\$tool.exe" @arguments
+    if ($LASTEXITCODE -ne 0) {
+        $output | Where-Object { $_ -match '^!|^l\.\d+|Error|error message' } | Select-Object -First 15 | ForEach-Object { Write-Output "  $_" }
+        Write-Output "$tool failed (exit code $LASTEXITCODE). The full log is $Name.log or $Name.blg."
+        exit 1
+    }
+}
+
+Push-Location $dir
+try {
+    $tex = @("-interaction=nonstopmode", "-halt-on-error", "$Name.tex")
+    Invoke-Tex "pdflatex" $tex
+    Invoke-Tex "bibtex" @($Name)
+    Invoke-Tex "pdflatex" $tex
+    Invoke-Tex "pdflatex" $tex
+
+    $log = Get-Content -LiteralPath "$Name.log" -Raw
+    $pages = if ($log -match 'Output written on .*?\((\d+) pages?') { [int]$Matches[1] } else { 0 }
+    $aux = Get-Content -LiteralPath "$Name.aux" -Raw
+    $bodyEnd = if ($aux -match '\\newlabel\{endofbody\}\{\{[^{}]*\}\{(\d+)\}') { [int]$Matches[1] } else { 0 }
+    $refs = ([regex]::Matches((Get-Content -LiteralPath "$Name.bbl" -Raw), '\\bibitem')).Count
+
+    Write-Output "pages in the PDF: $pages"
+    Write-Output "the text ends on page $bodyEnd (limit: $PageLimit pages, not counting references)"
+    Write-Output "references: $refs"
+    $warnings = @()
+    $warnings += [regex]::Matches($log, 'LaTeX Warning: (Reference|Citation)[^\r\n]*') | ForEach-Object { $_.Value }
+    $warnings += [regex]::Matches($log, 'Overfull \\hbox \(([\d.]+)pt too wide\)[^\r\n]*') |
+        Where-Object { [double]$_.Groups[1].Value -gt 2 } | ForEach-Object { $_.Value }
+    $warnings += [regex]::Matches($log, 'LaTeX Warning: [^\r\n]*(multiply defined|Float too large)[^\r\n]*') | ForEach-Object { $_.Value }
+    if ($warnings.Count) { $warnings | Select-Object -Unique | ForEach-Object { Write-Output "  warning: $_" } } else { Write-Output "no warnings" }
+    if ($bodyEnd -eq 0 -or $bodyEnd -gt $PageLimit) { Write-Output "PAGE LIMIT: the text is longer than $PageLimit pages." }
+    else { Write-Output "page limit: ok" }
+    Copy-Item -LiteralPath "$Name.pdf" -Destination "ROB535_DETR_report.pdf" -Force
+}
+finally { Pop-Location }

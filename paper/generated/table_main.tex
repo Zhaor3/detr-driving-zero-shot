@@ -1,0 +1,13 @@
+\begin{tabular}{@{}l@{\hspace{5pt}}ccccccc@{}}
+\toprule
+Model & AP & AP$_{50}$ & AP$_{75}$ & AP$_S$ & AP$_M$ & AP$_L$ & ms \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{KITTI} (3,769 validation images)} \\
+DETR & 24.7 & 48.0 & 22.5 & 16.4 & 22.2 & 35.0 & \textbf{40} \\
+Faster R-CNN & \textbf{27.8} & \textbf{51.5} & \textbf{27.4} & \textbf{20.5} & \textbf{26.0} & \textbf{35.2} & 93 \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{BDD100K} (10,000 validation images)} \\
+DETR & 22.6 & 44.3 & 20.2 & 4.5 & 25.5 & 51.3 & \textbf{48} \\
+Faster R-CNN & \textbf{34.7} & \textbf{61.8} & \textbf{33.4} & \textbf{13.4} & \textbf{38.3} & \textbf{61.8} & 100 \\
+\bottomrule
+\end{tabular}
