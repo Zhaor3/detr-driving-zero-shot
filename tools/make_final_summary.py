@@ -75,7 +75,7 @@ def main():
     # ------------------------------------------------------------------ top
     add("""# ROB 535 final project: final summary
 
-**Zero-shot evaluation of DETR on KITTI and BDD100K.** Team: Chichung (Kim) Yiu, Zhaorui (Char) Zhang, Ruoxiang Zhao. Written on December 4, 2026. Updated on December 8, 2026, when the report was added (sections 1, 10 and 11).
+**Zero-shot evaluation of DETR on KITTI and BDD100K.** Team: Chichung (Kim) Yiu, Zhaorui (Char) Zhang, Ruoxiang Zhao. Written on December 4, 2026. Updated on December 8, 2026, when the report was added (sections 1, 10 and 11), and on December 11, 2026, when the report was moved to the `ieeeconf` template (section 1).
 
 This file puts everything in one place: what is in this folder, the main result, all result tables, how the results were checked (the reviews), the poster, the report, and what is still open.
 
@@ -101,12 +101,12 @@ Sections:
 |---|---|---|
 | `FINAL_SUMMARY.md` | This file | Ruoxiang |
 | [poster/](poster) | The team poster: [ROB535_DETR_poster.pdf](poster/ROB535_DETR_poster.pdf) for Canvas and printing, [ROB535_DETR_poster.pptx](poster/ROB535_DETR_poster.pptx) (the same poster, can be edited in PowerPoint), a preview picture, and the two scripts and the pictures it is built from | Ruoxiang |
-| [paper/](paper) | The final report: [ROB535_DETR_report.pdf](paper/ROB535_DETR_report.pdf) (4 pages of text plus references, IEEE conference template), its LaTeX source ([main.tex](paper/main.tex), `references.bib`, `figures/`, `generated/`), the same source as one zip for Canvas ([ROB535_DETR_report_source.zip](paper/ROB535_DETR_report_source.zip)), and the two scripts it is built with | Ruoxiang |
+| [paper/](paper) | The final report: [ROB535_DETR_report.pdf](paper/ROB535_DETR_report.pdf) (4 pages of text plus references, IEEE conference template), its LaTeX source ([main.tex](paper/main.tex), `ieeeconf.cls`, `references.bib`, `figures/`, `generated/`), the same source as one zip for Canvas ([ROB535_DETR_report_source.zip](paper/ROB535_DETR_report_source.zip)), and the two scripts it is built with | Ruoxiang |
 | [ruoxiang_bdd100k/](ruoxiang_bdd100k) | Ruoxiang's part: the BDD100K runs and write-up, the check of the whole team's results, single figures, all scripts and result files. [START_HERE.txt](ruoxiang_bdd100k/START_HERE.txt) explains that folder | Ruoxiang |
 | [char_kitti/](char_kitti) | Char's KITTI part, the new version: result files, summary PDF, figure, example picture | Char |
 
 - **Which version of Char's files.** They are the files in `Char-20261204T220444Z-1-001.zip`, downloaded from the team Drive on December 4, 2026 at 5:04 pm. The files inside are dated December 3. They are byte-for-byte the files that the checks in section 6 were run on, and nothing in them was changed. If Char uploads something newer, this folder needs to be replaced and the check run again.
-- **The report.** Every number in it is read from the result files by `paper/make_paper_assets.py`, like on the poster. It uses the standard IEEE conference template (`IEEEtran`). Ruoxiang confirmed on December 8, 2026, that this is the right template for the course. The text fills four pages and the references are on page 5. It was built with pdfLaTeX (MiKTeX), and the source zip was compiled on its own as a test. It was not tried on Overleaf.
+- **The report.** Every number in it is read from the result files by `paper/make_paper_assets.py`, like on the poster. It uses the IEEE conference template that the syllabus names: the `ieeeconf` class from https://ras.papercept.net/conferences/support/tex.php. The class file `ieeeconf.cls` is in the `paper` folder and in the source zip. Until December 11, 2026, the report used the newer `IEEEtran` class; it was moved to `ieeeconf` on that day, and Ruoxiang asked to be first in the author list. The text and the numbers did not change. The text ends on page 4 and the references are on page 5. It was built with pdfLaTeX (MiKTeX), and the source zip was compiled on its own as a test. It was not tried on Overleaf.
 - **Kim's code is not in this folder.** It is `Final-project-Kim.zip` on the team Drive. The copy that was run is identical to it. It is also in the GitHub repository that the report links to (section 10).
 - **Also not in this folder:** the images (KITTI 3 GB, BDD100K 554 MB), the model weight files, the Python environments and the full prediction files (530 MB). They are on Ruoxiang's computer, and the README in Ruoxiang's folder says how to get them again.
 - **Paths in this file.** A path written like `tools/...`, `scripts/...` or `results/...` is inside `ruoxiang_bdd100k/`.

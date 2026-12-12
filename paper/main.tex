@@ -1,9 +1,11 @@
-% ROB 535 final report. IEEE conference template (IEEEtran, conference mode).
+% ROB 535 final report. IEEE conference template named in the syllabus: the ieeeconf class from
+% https://ras.papercept.net/conferences/support/tex.php (ieeeconf.cls is in this folder).
 % Build: pdflatex main, bibtex main, pdflatex main, pdflatex main  (or .\build_paper.ps1)
 % Every result number comes from generated/numbers.tex and generated/table_*.tex, which
 % make_paper_assets.py writes from the result files. Do not type result numbers by hand.
-\documentclass[conference]{IEEEtran}
-\IEEEoverridecommandlockouts
+\documentclass[letterpaper, 10pt, conference]{ieeeconf}
+\IEEEoverridecommandlockouts% needed for \thanks
+\overrideIEEEmargins% the margins of the template
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
@@ -19,13 +21,18 @@
 
 \begin{document}
 
-\title{Zero-Shot Evaluation of DETR on KITTI and BDD100K}
+\title{\LARGE \bf
+Zero-Shot Evaluation of DETR on KITTI and BDD100K
+}
 
-\author{\IEEEauthorblockN{Chichung (Kim) Yiu, Zhaorui Zhang, Ruoxiang Zhao}
-\IEEEauthorblockA{University of Michigan, Ann Arbor, MI, USA\\
-ROB 535: Self-Driving Cars: Perception and Control, Fall 2026}}
+\author{Ruoxiang Zhao, Chichung (Kim) Yiu and Zhaorui Zhang% <-this % stops a space
+\thanks{The authors are with the University of Michigan, Ann Arbor, MI, USA. This paper is the final
+report for ROB 535: Self-Driving Cars: Perception and Control, Fall 2026.}%
+}
 
 \maketitle
+\thispagestyle{empty}
+\pagestyle{empty}
 
 \begin{abstract}
 DETR formulates object detection as set prediction with a transformer and needs neither anchor boxes nor
@@ -42,7 +49,7 @@ modes: missed distant objects, a second ``truck'' box on cars, and boxes on the 
 Code and result files: \repoLink.
 \end{abstract}
 
-\section{Introduction}
+\section{INTRODUCTION}
 A self-driving car has to detect other road users early. That means detecting them while they are still far
 away and cover only a few pixels, and doing so at night and in bad weather. For a camera-based detector,
 the accuracy on small objects and under difficult lighting therefore matters as much as its average accuracy.
@@ -69,7 +76,7 @@ regions, COCO metrics, timing), applied to DETR and Faster R-CNN~\cite{fasterrcn
 the result files and the scripts that generate every table and figure of this paper are at \repoLink.
 \end{itemize}
 
-\section{Related Work}
+\section{RELATED WORK}
 \textbf{CNN detectors.} Two-stage detectors such as Faster R-CNN~\cite{fasterrcnn} generate region proposals
 from anchor boxes and then classify and refine them. Feature pyramid networks (FPN)~\cite{fpn} add
 high-resolution feature maps, which helps on small objects. One-stage detectors such as YOLO~\cite{yolo} and
@@ -92,7 +99,7 @@ errors~\cite{hoiem,tide} break a score down into error types, and our failure an
 idea. In contrast to work that adapts or redesigns the detector, we measure how far the unmodified DETR gets
 on driving data and where it fails.
 
-\section{Evaluation Protocol}
+\section{EVALUATION PROTOCOL}
 \textbf{Models.} We use the DETR model with a ResNet-50~\cite{resnet} backbone released by its
 authors~\cite{detr} (41M parameters, 100 object queries, \cocoDetrAP{} AP on COCO). The CNN baseline is the
 Faster R-CNN ResNet-50-FPN of torchvision~\cite{torchvision} with its ``v2'' weights, an improved model that
@@ -116,6 +123,7 @@ neither as correct nor as wrong: KITTI \textit{DontCare}, \textit{Van} (for car)
 \label{tab:datasets}
 \centering
 \footnotesize
+\setlength{\tabcolsep}{4.5pt}
 \input{generated/table_datasets}
 \end{table}
 
@@ -133,9 +141,9 @@ workstation. The prepared label files are byte-identical, and all COCO AP and AR
 within \rerunMaxDiff{} points. For the workstation runs we also scored the saved predictions again with
 pycocotools alone, which reproduced the reported AP.
 
-\section{Results}
+\section{RESULTS}
 \label{sec:results}
-\subsection{Detection accuracy}
+\subsection{Detection Accuracy}
 \begin{table}[t]
 \caption{Zero-shot results for person, car and truck. AP in \%, time per image in ms on one \gpuName{}
 (batch size 1). Bold marks the better model on each dataset.}
@@ -166,7 +174,7 @@ trucks and labels vans separately, whereas the COCO truck class includes pickup 
 likely reflects different label definitions more than detector quality. With all eight classes that BDD100K
 shares with COCO, the order stays the same (\eightDetr{} against \eightFrcnn{} AP).
 
-\subsection{Accuracy by object size}
+\subsection{Accuracy by Object Size}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig_sizes.pdf}
@@ -183,7 +191,7 @@ of the box. This pattern agrees with the design of the two models: DETR predicts
 map, the baseline from a feature pyramid. It also agrees with the weakness on small objects reported on
 COCO~\cite{detr,deformabledetr}. We did not run an ablation to confirm the cause.
 
-\subsection{Inference time}
+\subsection{Inference Time}
 DETR needs \msKittiDetr{}\,ms per image on KITTI and \msBddDetr{}\,ms on BDD100K, Faster R-CNN
 \msKittiFrcnn{} and \msBddFrcnn{}\,ms (Table~\ref{tab:main}). Over \timingRuns{} runs on the workstation, one
 on KITTI and three on BDD100K images, DETR is \speedMin{} to \speedMax{} times faster, at
@@ -195,7 +203,7 @@ takes about \stageDetrNetBdd\,ms on both datasets and that resizing on the CPU a
 providers~\cite{torchvision,detr}), so this result holds for these two models and is not a general statement
 about transformers and CNNs.
 
-\subsection{Day and night}
+\subsection{Day and Night}
 \begin{table}[t]
 \caption{BDD100K by time of day (person, car, truck). F.~R-CNN is Faster R-CNN.}
 \label{tab:night}
@@ -223,7 +231,7 @@ images with many labels, the one where each model finds a share of the labels cl
 \label{fig:examples}
 \end{figure*}
 
-\section{Failure Modes of DETR}
+\section{FAILURE MODES OF DETR}
 \label{sec:failures}
 To see what goes wrong, we look at the confident predictions of DETR (score at least 0.5) on BDD100K, over
 the eight classes that BDD100K shares with COCO (\errBoxes{} labeled boxes, riders counted as
@@ -278,7 +286,7 @@ against \pedBoxes{} pedestrians) are dropped and not ignored. If cyclists are sc
 AP rises to \cycDetrAP{} for DETR and \cycFrcnnAP{} for Faster R-CNN, and the gap between the models stays
 about the same (\cycGap{} AP). The person AP should therefore not be compared between the two datasets.
 
-\section{Discussion}
+\section{DISCUSSION}
 \textbf{Strengths.} The DETR pipeline is simple: one forward pass gives the final boxes, with no anchors and
 no NMS to tune, and NMS indeed brings no gain on driving data. DETR was about twice as fast as our baseline
 on the same GPU. Large, close objects are detected almost as well as by the baseline (\ratioKittiL\% of its
@@ -302,7 +310,7 @@ DETR~\cite{deformabledetr}, DINO~\cite{dino}, RT-DETR~\cite{rtdetr}) under the s
 they close the gap on small objects. (iii) Unify the label rules (ignore cyclists, mask the hood) and add
 classes such as traffic lights. (iv) Measure the latency on embedded hardware.
 
-\section{Conclusion}
+\section{CONCLUSION}
 Without any training on driving data, the original DETR is about twice as fast as a strong Faster R-CNN
 baseline and almost as accurate on large objects, but it is \gapKitti{} AP behind on KITTI and \gapBdd{} AP
 behind on BDD100K. Its largest losses are on small, distant objects and at night, and it adds errors that

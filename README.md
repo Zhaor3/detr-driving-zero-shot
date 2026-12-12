@@ -16,7 +16,7 @@ DETR vs. Faster R-CNN &bull; Detection accuracy &bull; Inference time &bull; Obj
 
 Final project for **ROB 535: Self-Driving Cars: Perception and Control**, University of Michigan, Fall 2026
 
-Chichung (Kim) Yiu &bull; Zhaorui (Char) Zhang &bull; Ruoxiang Zhao
+Ruoxiang Zhao &bull; Chichung (Kim) Yiu &bull; Zhaorui (Char) Zhang
 
 ![Example detections of DETR and Faster R-CNN on one KITTI image and one BDD100K image](docs/examples.png)
 
@@ -422,7 +422,7 @@ $apy  = "$root\.venv\Scripts\python.exe"
 <details>
 <summary><b>6b. Report</b></summary>
 
-The report is `paper\main.tex`, written in the standard IEEE conference template (`\documentclass[conference]{IEEEtran}`).
+The report is `paper\main.tex`. It uses the IEEE conference template that the syllabus names, the `ieeeconf` class from [ras.papercept.net](https://ras.papercept.net/conferences/support/tex.php) (`\documentclass[letterpaper, 10pt, conference]{ieeeconf}`). The class file `paper\ieeeconf.cls` is in this repository.
 
 ```powershell
 $root = (Get-Location).Path
@@ -438,7 +438,7 @@ $apy  = "$root\.venv\Scripts\python.exe"
 
 - No number is typed in `main.tex`. Step 1 reads every number from the result files and writes it to `paper\generated\numbers.tex`, and the text uses these names (for example `\bddDetrAP`).
 - Step 1 needs the results of the parts above. Step 2 only needs the `paper` folder, so the PDF can be built from this repository as it is.
-- `build_paper.ps1` prints the page on which the text ends. The limit is four pages, not counting the references. It also writes `paper\ROB535_DETR_report_source.zip` with only the files `main.tex` needs.
+- `build_paper.ps1` prints the page on which the text ends. The limit is four pages, not counting the references. It also checks that the `ieeeconf` class was used, and writes `paper\ROB535_DETR_report_source.zip` with only the files `main.tex` needs.
 - Without a LaTeX installation: upload the `paper` folder to Overleaf and compile `main.tex` there (pdfLaTeX). The page count was only checked with MiKTeX.
 
 </details>
@@ -480,7 +480,7 @@ The script also checks that every link in the file points to a file that is in t
   <a href="poster/ROB535_DETR_poster.pdf"><img src="docs/poster_preview.png" alt="The team poster" width="85%"></a>
 </p>
 
-- **Report**: [paper/ROB535_DETR_report.pdf](paper/ROB535_DETR_report.pdf), four pages plus references in the IEEE conference format. LaTeX source: [paper/main.tex](paper/main.tex).
+- **Report**: [paper/ROB535_DETR_report.pdf](paper/ROB535_DETR_report.pdf), four pages plus references in the IEEE conference format (`ieeeconf` class). LaTeX source: [paper/main.tex](paper/main.tex).
 - **Poster**: [poster/ROB535_DETR_poster.pdf](poster/ROB535_DETR_poster.pdf), 48 x 36 in. Editable file: [poster/ROB535_DETR_poster.pptx](poster/ROB535_DETR_poster.pptx).
 - **All team results**: [TEAM_SUMMARY.md](TEAM_SUMMARY.md), with every table, the checks that were run, and the issues that were found and fixed.
 - **BDD100K write-up**: [BDD100K_results.md](BDD100K_results.md), with the team-code run and the DETR-only analysis in detail.
