@@ -9,6 +9,9 @@ data/
 weights/
 Final project - Kim/assets/
 
+# Kim's own README is kept out of the repository (the setup steps are in README.md)
+Final project - Kim/README.md
+
 # Label files made from the datasets (made again by "run.py prepare")
 Final project - Kim/prepared/
 team_drive/char_kitti/Char/kitti_val.json

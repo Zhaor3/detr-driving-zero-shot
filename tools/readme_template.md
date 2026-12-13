@@ -231,7 +231,17 @@ The report PDF and this page can be built from the repository as it is (steps 6b
 <details>
 <summary><b>1. Set up the two environments</b></summary>
 
-**Team code.** Follow [`Final project - Kim/README.md`](Final%20project%20-%20Kim/README.md) to create `Final project - Kim\.venv` (PyTorch 2.8.0 and torchvision 0.23.0). On our workstation it was made with `py -3.13 -m venv .venv` and the `cu128` PyTorch index, because Python 3.12 was not installed and the RTX 5070 Ti needs the CUDA 12.8 build. The KITTI rerun shows that this does not change the accuracy.
+**Team code** (`Final project - Kim/`). It has its own environment with PyTorch 2.8.0 and torchvision 0.23.0. These are Kim's setup steps, run from the repository folder:
+
+```powershell
+py -3.12 -m venv "Final project - Kim\.venv"
+$kpy = "Final project - Kim\.venv\Scripts\python.exe"
+& $kpy -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu126
+& $kpy -m pip install -r "Final project - Kim\requirements.txt"
+```
+
+- Without an NVIDIA GPU, use the index `https://download.pytorch.org/whl/cpu` and `--device cpu` in the commands below.
+- On our workstation the environment was made with `py -3.13` and the `cu128` index, because Python 3.12 was not installed and the RTX 5070 Ti needs the CUDA 12.8 build. The KITTI rerun shows that this does not change the accuracy.
 
 **Analysis scripts** (`scripts/`, `tools/`, poster and report), in the repository folder:
 
@@ -266,7 +276,7 @@ The BDD100K labels are those of the original release. If you have `det_val.json`
 <details>
 <summary><b>3. Team code on BDD100K</b></summary>
 
-These commands follow Kim's README, with `--device cuda`. A run name can only be used once, so pick new names or delete the old folder in `runs/`.
+These commands follow Kim's instructions for the team code, with `--device cuda`. A run name can only be used once, so pick new names or delete the old folder in `runs/`.
 
 ```powershell
 $root = (Get-Location).Path
